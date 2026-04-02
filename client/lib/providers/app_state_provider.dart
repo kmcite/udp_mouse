@@ -5,7 +5,7 @@ import '../models/control_packet.dart';
 
 class AppStateProvider extends ChangeNotifier {
   // Discovery state
-  List<DiscoveryPacket> _discoveredServers = [];
+  final _discoveredServers = <DiscoveryPacket>[];
   List<DiscoveryPacket> get discoveredServers => _discoveredServers;
 
   // Connection state
@@ -222,6 +222,7 @@ class AppStateProvider extends ChangeNotifier {
     _controlService.sendControlPacket(packet);
   }
 
+  @override
   void dispose() {
     _controlService.disconnect();
     super.dispose();
